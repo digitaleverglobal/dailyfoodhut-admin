@@ -6,6 +6,7 @@ import {
 import { supplierService } from '../../services/supplierService';
 import RichEditor from '../../components/RichEditor';
 import VariantBuilder from '../../components/VariantBuilder';
+import DeliveryAreaPicker from '../../components/DeliveryAreaPicker';
 import { newVariantRows, serializeVariants, shiftNewImageRefs } from '../../utils/variants';
 
 function Toggle({ checked, onChange }) {
@@ -78,6 +79,7 @@ export default function ProductCreatePage({ onNavigate }) {
   const [status, setStatus]           = useState(true);
   const [bestDeals, setBestDeals]     = useState(false);
   const [freeShipping, setFreeShipping] = useState(false);
+  const [deliveryAreaIds, setDeliveryAreaIds] = useState([]);
   const [flashSale, setFlashSale] = useState(false);
   const [purchaseEnabled, setPurchaseEnabled] = useState(true);
 
@@ -204,6 +206,7 @@ export default function ProductCreatePage({ onNavigate }) {
       fd.append('status',       status       ? 'Active' : 'Inactive');
       fd.append('bestDeals',    bestDeals    ? 'true' : 'false');
       fd.append('freeShipping', freeShipping ? 'true' : 'false');
+      fd.append('deliveryAreaIds', JSON.stringify(deliveryAreaIds));
       fd.append('flashSale', flashSale ? 'true' : 'false');
       fd.append('purchaseEnabled', purchaseEnabled ? 'true' : 'false');
       if (purchaseEnabled && selectedSupplier) fd.append('supplierId', selectedSupplier);
@@ -487,6 +490,7 @@ export default function ProductCreatePage({ onNavigate }) {
             <Toggle checked={flashSale} onChange={setFlashSale} />
           </div>
         </div>
+        <DeliveryAreaPicker value={deliveryAreaIds} onChange={setDeliveryAreaIds} />
         <button
           type="button"
           onClick={handleSubmit}

@@ -32,7 +32,7 @@ export default function WebsiteDeliveryAreaPage({ onEdit, onCreate }) {
   useEffect(() => { fetchAreas(); }, [fetchAreas]);
 
   async function handleDelete(a) {
-    if (!window.confirm(`Delete "${a.area}" (${a.district})?`)) return;
+    if (!window.confirm(`Delete "${a.area}"?`)) return;
     try {
       await deliveryAreaService.delete(a.Id);
       fetchAreas();
@@ -55,7 +55,12 @@ export default function WebsiteDeliveryAreaPage({ onEdit, onCreate }) {
   return (
     <div className="flex-1 overflow-y-auto p-4">
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-lg font-bold text-gray-800">Delivery Area Manage</h1>
+        <div>
+          <h1 className="text-lg font-bold text-gray-800">Delivery Area Manage</h1>
+          <p className="text-xs text-gray-500 mt-0.5">
+            Active areas are shown as delivery options on the checkout and landing page order form, in sort order.
+          </p>
+        </div>
         <div className="flex gap-2">
           <button type="button"
             className="flex items-center gap-1.5 bg-red-500 hover:bg-red-600 text-white text-xs font-medium px-4 py-2 rounded-lg transition">
@@ -83,17 +88,17 @@ export default function WebsiteDeliveryAreaPage({ onEdit, onCreate }) {
             <input
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-              placeholder="District or area"
+              placeholder="Area name"
               className="text-xs border border-gray-300 rounded px-2 py-1.5 focus:outline-none focus:border-blue-400 w-44"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] text-xs">
+          <table className="w-full min-w-[640px] text-xs">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-200">
-                {['SL', 'District', 'Area', 'Delivery Charge', 'Status', 'Action'].map((h) => (
+                {['SL', 'Delivery Area', 'Delivery Charge', 'Sort Order', 'Status', 'Action'].map((h) => (
                   <th key={h} className="px-4 py-3 text-left text-gray-500 font-semibold">{h}</th>
                 ))}
               </tr>
@@ -107,9 +112,9 @@ export default function WebsiteDeliveryAreaPage({ onEdit, onCreate }) {
               {!loading && areas.map((a, i) => (
                 <tr key={a.Id} className="border-b border-gray-50 hover:bg-gray-50/60 transition">
                   <td className="px-4 py-3 text-gray-500">{(page - 1) * limit + i + 1}</td>
-                  <td className="px-4 py-3 text-gray-800">{a.district}</td>
                   <td className="px-4 py-3 text-gray-800">{a.area}</td>
                   <td className="px-4 py-3 font-medium text-gray-800">৳{Number(a.charge ?? 0).toLocaleString()}</td>
+                  <td className="px-4 py-3 text-gray-500">{a.sortOrder ?? 0}</td>
                   <td className="px-4 py-3">
                     <button type="button" onClick={() => handleToggle(a)} title="Toggle status"
                       className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${

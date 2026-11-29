@@ -14,12 +14,12 @@ import { imageUrl } from "../../utils/assetUrl";
 
 const PAGE_SIZE = 20;
 const FRONTEND_SITE_URL = (
-  import.meta.env.VITE_SITE_URL || "https://khilgaonmart.com"
+  import.meta.env.VITE_SITE_URL || "https://dailyfoodhut.com"
 ).replace(/\/+$/, "");
 
 // The demo page ships with the frontend code, so in local dev it is opened on the local frontend.
 const DEMO_PREVIEW_URL = import.meta.env.DEV
-  ? `${(import.meta.env.VITE_LOCAL_SITE_URL || "https://khilgaonmart.com").replace(/\/+$/, "")}/landing-page/demo`
+  ? `${(import.meta.env.VITE_LOCAL_SITE_URL || "https://dailyfoodhut.com").replace(/\/+$/, "")}/landing-page/demo`
   : `${FRONTEND_SITE_URL}/landing-page/demo`;
 
 export const OFFER_PAGE_TYPE = "Offer";

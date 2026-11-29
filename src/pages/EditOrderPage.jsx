@@ -996,6 +996,31 @@ export default function EditOrderPage({
               </select>
             </Field>
           </div>
+
+          {/* Note the customer wrote on the checkout page */}
+          {String(meta.customerNote || "").trim() && (
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3">
+              <svg
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                className="mt-0.5 shrink-0 text-amber-600"
+              >
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+              </svg>
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wide text-amber-700">
+                  Customer Note
+                </p>
+                <p className="mt-0.5 whitespace-pre-wrap break-words text-sm font-medium text-gray-800">
+                  {String(meta.customerNote).trim()}
+                </p>
+              </div>
+            </div>
+          )}
         </Card>
 
         {/* ── Courier Success Rate ── */}

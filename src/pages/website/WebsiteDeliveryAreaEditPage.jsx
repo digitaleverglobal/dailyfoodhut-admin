@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { deliveryAreaService } from '../../services/websiteService';
-import { BD_DISTRICTS } from '../../utils/orderFilters';
 
 export default function WebsiteDeliveryAreaEditPage({ area, onSave, onNavigate }) {
   const isEdit = Boolean(area?.Id);
 
   const [form, setForm] = useState({
-    district:  area?.district  ?? '',
     area:      area?.area      ?? '',
     charge:    area?.charge    ?? '',
     sortOrder: area?.sortOrder ?? 0,
@@ -16,10 +14,6 @@ export default function WebsiteDeliveryAreaEditPage({ area, onSave, onNavigate }
   const [error, setError]   = useState('');
 
   function set(f, v) { setForm((p) => ({ ...p, [f]: v })); }
-
-  const districtOptions = BD_DISTRICTS.includes(form.district) || !form.district
-    ? BD_DISTRICTS
-    : [form.district, ...BD_DISTRICTS];
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -63,25 +57,13 @@ export default function WebsiteDeliveryAreaEditPage({ area, onSave, onNavigate }
           <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-lg">{error}</div>
         )}
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                District (জেলা) <span className="text-red-500">*</span>
-              </label>
-              <select value={form.district} onChange={(e) => set('district', e.target.value)} required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-400">
-                <option value="">-- Select district --</option>
-                {districtOptions.map((d) => <option key={d} value={d}>{d}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Area (এরিয়া) <span className="text-red-500">*</span>
-              </label>
-              <input type="text" value={form.area} onChange={(e) => set('area', e.target.value)} required
-                placeholder="e.g. Khilgaon"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-blue-400" />
-            </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Delivery Area Name <span className="text-red-500">*</span>
+            </label>
+            <input type="text" value={form.area} onChange={(e) => set('area', e.target.value)} required
+              placeholder="e.g. Inside Dhaka"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-blue-400" />
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
