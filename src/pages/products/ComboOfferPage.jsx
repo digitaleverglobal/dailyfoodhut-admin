@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import DeliveryAreaPicker from '../../components/DeliveryAreaPicker';
+import { toDeliveryAreaIds } from '../../utils/deliveryAreaIds';
 import { Plus, Edit2, Trash2, Loader2, ToggleLeft, ToggleRight, Search, X, ArrowLeft } from 'lucide-react';
 import { comboOfferService, productService } from '../../services/productService';
 import { imageUrl } from '../../utils/assetUrl';
@@ -237,6 +239,7 @@ function ComboOfferForm({ id, onDone }) {
   const [offerPrice, setOfferPrice] = useState('');
   const [sortOrder, setSortOrder] = useState(0);
   const [active, setActive] = useState(true);
+  const [deliveryAreaIds, setDeliveryAreaIds] = useState([]);
 
   const productsTotal = useMemo(
     () => items.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0),
@@ -270,6 +273,7 @@ function ComboOfferForm({ id, onDone }) {
         setOfferPrice(combo.offerPrice ?? '');
         setSortOrder(combo.sortOrder ?? 0);
         setActive(combo.status !== 'Inactive');
+        setDeliveryAreaIds(toDeliveryAreaIds(combo.deliveryAreaIds));
       })
       .catch((e) => alive && setError(e.message))
       .finally(() => alive && setLoading(false));
@@ -339,6 +343,7 @@ function ComboOfferForm({ id, onDone }) {
       offerPrice: Number(offerPrice) || 0,
       sortOrder: Number(sortOrder) || 0,
       status: active ? 'Active' : 'Inactive',
+      deliveryAreaIds,
     };
     try {
       if (id) await comboOfferService.update(id, payload);
@@ -473,6 +478,7 @@ function ComboOfferForm({ id, onDone }) {
               <label className="block text-sm font-medium text-gray-700 mb-1">Sort Order</label>
               <input type="number" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} className={inputCls} />
             </div>
+            <DeliveryAreaPicker value={deliveryAreaIds} onChange={setDeliveryAreaIds} />
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-gray-700">Status</span>
               <button
